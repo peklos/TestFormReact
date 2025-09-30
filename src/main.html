@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html {
+            margin-top: -10px;
+        }
+
+        * {
+            font-family: Arial, Helvetica, sans-serif;
+            box-sizing: border-box;
+        }
+
+        main {
+            max-width: 1169px;
+            margin: 0 auto;
+            padding: 90px;
+        }
+
+        .greeting {
+            margin: 0;
+            font-family: 'Arial';
+            font-style: normal;
+            font-weight: 700;
+            font-size: 30px;
+            line-height: 34px;
+            color: #666666;
+            margin-bottom: 30px;
+        }
+
+        .greeting span {
+            color: black
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            max-width: 955px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .row input {
+            width: 100%;
+            max-width: 335px;
+            height: 30px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+
+        .row select {
+            width: 100%;
+            max-width: 335px; /* Уменьшено с 357px до 335px */
+            height: 30px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+
+        .row p {
+            max-width: 223px;
+            width: 100%;
+            margin: 0;
+            font-weight: 400;
+            font-size: 18px;
+        }
+
+        .row .reminder {
+            font-family: 'Arial';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 20px;
+            color: #999999;
+            max-width: 300px;
+        }
+
+        .row .red_star {
+            color: red;
+        }
+
+        /* Стили для строки с чекбоксом */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            max-width: 955px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .checkbox-row p {
+            max-width: 223px;
+            width: 100%;
+            margin: 0;
+            font-weight: 400;
+            font-size: 18px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 335px;
+            width: 100%;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .checkbox-container span {
+            font-family: 'Arial';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .button-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 15px;
+            margin-top: 20px;
+            max-width: 955px;
+            margin-left: 223px;
+        }
+
+        .submit-button {
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 400;
+            transition: background-color 0.3s;
+            width: 119px;
+            height: 40px;
+            background: #71C838;
+            border-radius: 5px;
+        }
+
+        .submit-button:hover {
+            background-color: #45a049;
+        }
+
+        .last-change {
+            font-family: 'Arial';
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 20px;
+            color: #999999;
+        }
+
+        hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 1px solid #ccc;
+            height: 0.1px;
+            background-color: #ccc;
+        }
+
+        /* Адаптивность для планшетов */
+        @media (max-width: 1024px) {
+            main {
+                padding: 60px 40px;
+            }
+
+            .row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .checkbox-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .row p, .checkbox-row p {
+                max-width: 100%;
+                margin-bottom: 5px;
+            }
+
+            .row input,
+            .row select {
+                max-width: 100%;
+                margin-right: 0;
+            }
+
+            .row .reminder {
+                max-width: 100%;
+            }
+
+            .checkbox-container {
+                max-width: 100%;
+            }
+
+            .button-container {
+                margin-left: 0;
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .submit-button {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 768px) {
+            main {
+                padding: 30px 20px;
+            }
+
+            .greeting {
+                font-size: 24px;
+                line-height: 28px;
+                margin-bottom: 20px;
+            }
+
+            .row, .checkbox-row {
+                margin-bottom: 20px;
+            }
+
+            .row p, .checkbox-row p {
+                font-size: 16px;
+            }
+
+            .row input,
+            .row select {
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .checkbox-container input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+            }
+
+            .checkbox-container span {
+                font-size: 14px;
+            }
+
+            .button-container {
+                margin-left: 0;
+            }
+
+            .submit-button {
+                width: 100%;
+                max-width: none;
+                height: 45px;
+                font-size: 18px;
+            }
+
+            .last-change {
+                font-size: 11px;
+            }
+
+            hr {
+                margin: 20px 0;
+            }
+        }
+
+        /* Маленькие телефоны */
+        @media (max-width: 480px) {
+            main {
+                padding: 20px 15px;
+            }
+
+            .greeting {
+                font-size: 20px;
+                line-height: 24px;
+            }
+
+            .row p, .checkbox-row p {
+                font-size: 14px;
+            }
+
+            .row .reminder {
+                font-size: 11px;
+            }
+
+            .checkbox-container span {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1 class="greeting">Здравствуйте, <span>Человек</span></h1>
+
+        <div class="row">
+            <p>Имя<span class="red_star">*</span></p>
+            <input placeholder="Введите имя">
+            <span class="reminder">Должно содержать не менее 2 символов и только кириллица.</span>
+        </div>
+
+        <div class="row">
+            <p>Ваш город<span class="red_star">*</span></p>
+            <select>
+                <option value="krasnoyarsk" selected>Красноярск</option>
+                <option value="moscow">Москва</option>
+                <option value="spb">Санкт-Петербург</option>
+                <option value="kazan">Казань</option>
+            </select>
+        </div>
+
+        <hr>
+
+        <div class="row">
+            <p>Пароль<span class="red_star">*</span></p>
+            <input type="password" placeholder="Введите пароль">
+            <span class="reminder">Должно содержать не менее 6 символов и только латинские буквы.</span>
+        </div>
+
+        <div class="row">
+            <p>Пароль еще раз<span class="red_star">*</span></p>
+            <input type="password" placeholder="Повторите пароль">
+            <span class="reminder">Проверка на совпадение с паролем.</span>
+        </div>
+
+        <hr>
+
+        <div class="row">
+            <p>Номер телефона<span class="red_star">*</span></p>
+            <input placeholder="+7 (***) ***-**-**">
+            <span class="reminder">Введите номер в формате +7 (XXX) XXX-XX-XX.</span>
+        </div>
+
+        <div class="row">
+            <p>Электронная почта<span class="red_star">*</span></p>
+            <input type="email" placeholder="Введите почту">
+            <span class="reminder">Проверка на валидность email.</span>
+        </div>
+
+        <div class="checkbox-row">
+            <p>Я согласен</p>
+            <div class="checkbox-container">
+                <input type="checkbox" id="agreement">
+                <span>принимать актуальную информацию на емейл</span>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button class="submit-button">Изменить</button>
+            <span class="last-change">Последние изменения 15 мая 2024</span>
+        </div>
+
+    </main>
+</body>
+
+</html>
